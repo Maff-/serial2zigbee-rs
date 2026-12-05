@@ -1,0 +1,18 @@
+[Unit]
+Description=Serial2MQTT Gateway (Rust)
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+Restart=always
+RestartSec=5
+WorkingDirectory=/opt/serial2mqtt
+ExecStart=/usr/local/bin/serial2mqtt -f /opt/serial2mqtt/serial2mqtt.json
+# Add your service user to the dialout group to avoid running as root:
+# User=serial2mqtt
+# SupplementaryGroups=dialout
+
+[Install]
+WantedBy=multi-user.target

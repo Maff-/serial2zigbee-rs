@@ -1,0 +1,34 @@
+{
+    "mqtt": {
+        "connection": "tcp://test.mosquitto.org:1883",
+        "keepAliveInterval": 5,
+        "reconnectInterval": 2000,
+        "publishInterval": 1000
+    },
+    "serial": {
+        "baudrate": 115200,
+        "ports": [
+            "/dev/ttyUSB0"
+        ],
+        "protocol": "jsonArray",
+        "crc": "off",
+        "reconnectInterval": 5000,
+        "idleTimeout": 5000,
+        "silentInterval": 0,
+        "lowerDTROnOpen": "never",
+        "lowerDTROnClose": "never"
+    },
+    "log": {
+        "protocol": true,
+        "debug": true,
+        "useColors": true,
+        "mqtt": false,
+        "program": false,
+        "level": "I",
+        "console": true
+    },
+    "programmer": {
+        "file": "image.binary",
+        "exec": "echo no command defined"
+    }
+}
